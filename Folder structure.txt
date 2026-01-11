@@ -1,0 +1,8 @@
+POS-System/
+ ├── POS_System.py
+ ├── requirements.txt
+ ├── assets/
+ │    ├── logo.png
+ │    └── font.ttf
+ └── dist/
+      └── POS_System.exe

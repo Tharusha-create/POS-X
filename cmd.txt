@@ -1,0 +1,35 @@
+pip install --upgrade pip
+pip install --upgrade reportlab==3.6.12 matplotlib==3.7.5 kiwisolver==1.4.5 pillow python-barcode escpos customtkinter pyusb
+
+pip uninstall -y matplotlib kiwisolver
+
+
+cd "C:\Users\Wish Look\Desktop\POS_System_Official"
+rmdir /s /q build dist
+del POS-X.spec
+
+pyinstaller ^
+  --clean --noconfirm --onefile --windowed ^
+  --name "POS-X" ^
+  --icon "app\app.ico" ^
+  --add-data "Assets;Assets" ^
+  --add-data "Bills;Bills" ^
+  --add-data "Barcodes;Barcodes" ^
+  --add-binary "libusb-1.0.dll;." ^
+  --collect-all reportlab ^
+  --collect-all barcode ^
+  --collect-all escpos ^
+  --collect-all customtkinter ^
+  --hidden-import reportlab.graphics.barcode.usps ^
+  --hidden-import reportlab.graphics.barcode.usps4s ^
+  --hidden-import reportlab.graphics.barcode.ecc200datamatrix ^
+  --hidden-import reportlab.graphics.barcode.qr ^
+  --hidden-import reportlab.graphics.barcode.code39 ^
+  --hidden-import reportlab.graphics.barcode.code93 ^
+  --hidden-import reportlab.graphics.barcode.code128 ^
+  --hidden-import usb.core ^
+  --hidden-import usb.util ^
+  --hidden-import usb.backend.libusb1 ^
+  --hidden-import usb.backend.libusb0 ^
+  --hidden-import usb.backend.openusb ^
+  POS_System_Official.py
